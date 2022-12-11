@@ -182,3 +182,13 @@ The __Read string system call__ retrieves a string by its string ID from the str
 | 0 | string ID | the ID of the string which should be discarded |
 
 The __Discard string system call__ purges the desired string from the kernel string map and frees its associated memory.
+
+#### Function 17: Request memory system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | page count | the number of 4096-byte pages requested |
+| 1 | target address | the preferred address of the memory in the service's virtual memory, a free slot will be chosen if this field is 0 |
+| 2 | physical address | the preferred physical address of the allocated memory, a free slot will be chosen if this field is 0 | 
+
+The __Request memory system call__ reserves _page count_ physical pages for a service and maps it to a _target address_. The new virtual address of the allocated memory will be returned.

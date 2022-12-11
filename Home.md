@@ -22,6 +22,8 @@ all system calls used for communication with the kernel are initialized using th
 | ESI | parameter 3 | the fourth parameter the system call handler will receive |
 | EDI | return stack | the value ESP should take before returning from the system call. Keep in mind the return address should be on top of this return stack value. |
 
+When returning to the service from the system call, the kernel will set _EAX_ to an appropriate return value.
+
 ### System call functions
 
 There are several different system call functions which are differentiated using the EAX (syscall function) register when calling _sysenter_.
@@ -58,4 +60,4 @@ The __Request system call__ will call a public function of a certain target serv
 | 0 | port | the targeted IO port |
 | 1 | size | the targeted IO port width |
 
-The __ Io in system call__ lets services access the normally hidden function _in_ which uses the IO-port of the processor to communicate with external equipment. The size determines the operator width of this operation and must be either 1, 2 or 4 depending on the intended result. Other values will be treated as invalid and will not call any _in_-instruction.
+The __Io in system call__ lets services access the normally hidden function _in_ which uses the IO-port of the processor to communicate with external equipment. The size determines the operator width of this operation and must be either 1, 2 or 4 depending on the intended result. Other values will be treated as invalid and will not call any _in_-instruction.

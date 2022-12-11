@@ -174,3 +174,11 @@ The __Read string length system call__ retrieves a string given its ID from the 
 | 1 | data | a pointer to the desired location where the string data should be transferred |
 
 The __Read string system call__ retrieves a string by its string ID from the string map and copies it into the _data_-field for the calling service.
+
+#### Function 16: Discard string system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | string ID | the ID of the string which should be discarded |
+
+The __Discard string system call__ purges the desired string from the kernel string map and frees its associated memory.

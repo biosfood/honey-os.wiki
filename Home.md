@@ -149,3 +149,11 @@ The __Subscribe event system call__ adds a new handler to the list of subscripti
 | 0 | service name | a string ID for the service |
 
 The __Get service id system call__ returns the ID of a requested service given its name.
+
+#### Function 13: Insert string system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | string | a pointer to a null-terminated string in the service's virtual memory |
+
+The __Insert string system call__ copies a string pointed to by the caller into the kernel's memory and returns the determined string ID.

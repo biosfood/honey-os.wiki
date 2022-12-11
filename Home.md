@@ -10,8 +10,14 @@ To implement a micro-kernel-like approach, I decided to have (nearly) all subsys
 
 ## system calls
 
-all system calls used for communication with the kernel are initialized using the  [sysenter](https://c9x.me/x86/html/file_module_x86_id_313.html) x86 instruction.  Information about the intended effect of the caller is communicated using the cpu registers like this:
+all system calls used for communication with the kernel are initialized using the  [sysenter](https://c9x.me/x86/html/file_module_x86_id_313.html) x86 instruction. There are a total of 4 parameters which can be passed to the system call handler in the kernel and these parameters will then be used to pass data to the handler.  Information about the system call is communicated using the cpu according to the following table:
 
 | Register | Useage | description |
 | --- | --- | --- |
-| EAX | return address | this is the value EIP will take when the system call is completed and the task can be resumed. |
+| STACK | return address | before calling _sysenter_ push the value EIP should take when the system call is completed and the task can be resumed. (the last thing the kernel does is call the _ret_ instruction) |
+| EAX | syscall function | the numeric function id of the system call. This value serves as an index for different handlers for different system calls in the kernel |
+| EBX | parameter 0 | the first parameter the system call handler will receive |
+| ECX | parameter 1 | the second parameter the system call handler will receive |
+| EDX | parameter 2 | the third parameter the system call handler will receive | 
+| ESI | parameter 3 | the fourth parameter the system call handler will receive |
+| EDI | return stack | the value ESP should take before returning from the system call. Keep in mind the return address should be on top of this return stack value. |

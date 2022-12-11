@@ -95,3 +95,14 @@ The __Retrieve Service ID system call__ searches the list of installed services 
 | 1 | function name | a string id pointing to the name of the function to be searched for |
 
 The __Retrieve Service function ID system call__ searches the list of registered functions of the service identified by the _service ID_-Parameter and returns the corresponding id of the function matching the function name.
+
+#### Function 7: Subscribe to interrrupt system call
+
+__This function is soon to be deprecated to be replaced by events fired by the kernel__
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | interrupt number | a index in the range (0 - 255) describing the interrupt to be subscribed to |
+| 1 | handler function | a pointer to the handler function (virtual address of calling service) |
+
+The __Subscribe to interrrupt system call__ adds a subscription to an interrupt described by the _interrupt number_ parameter. Whenever the specified interrupt is triggered, all subscriptions shall be added to the processing queue by the kernel.

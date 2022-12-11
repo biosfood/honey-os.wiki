@@ -86,3 +86,12 @@ The __Load program from initrd system call__ fetches a ELF file from the initial
 | 0 | service name  | a string ID pointing to the service's name |
 
 The __Retrieve Service ID system call__ searches the list of installed services and returns its id (its index) to be used in cunjunction with other system calls to uniquely identify a service.
+
+#### Function 6: Retrieve Service function ID system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | service ID  | the target service's service Id, obtained through a [Retrieve Service ID system call](#Function 5: Retrieve Service ID system call) |
+| 1 | function name | a string id pointing to the name of the function to be searched for |
+
+The __Retrieve Service function ID system call__ searches the list of registered functions of the service identified by the _service ID_-Parameter and returns the corresponding id of the function matching the function name.

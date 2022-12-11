@@ -78,3 +78,11 @@ The __IO out system call__ lets services access the normally hidden function _ou
 | 0 | program name  | a string ID describing the program name to be loaded |
 
 The __Load program from initrd system call__ fetches a ELF file from the initial ramdisk, prepares its content as a new service and calls its main / initialize function. Whenever this system call is called, the _loadInitrd_ kernel event will also be fired.
+
+#### Function 5: Retrieve Service ID system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | service name  | a string ID pointing to the service's name |
+
+The __Retrieve Service ID system call__ searches the list of installed services and returns its id (its index) to be used in cunjunction with other system calls to uniquely identify a service.

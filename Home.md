@@ -35,3 +35,27 @@ System call function 0 is used internally in the kernel to signal a task exiting
 | parameter | name | description |
 | --- | --- | --- |
 | 0 | Function name | The string Id of the intended name of the new function |
+| 1 | Function address | the virtual address (of the calling service) of the function's entry point |
+| return value | function id | the id of the installed function which can be used to call this function using the [__request system call__](#Function 2: Request system call) |
+
+The __Install provider__ system call lets a service install a new public function. This function can be called from any other service using the __request system call__.
+
+#### Function 2: Request system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | target service | the service id of the targeted service |
+| 1 | target function | the function id of the requested function |
+| 2 | parameter 0 | the first parameter passed to the handler function of the request |
+| 3 | parameter 1 | the second parameter passed to the handler function of the request |
+
+The __Request system call__ will call a public function of a certain target service with 2 custom parameters. The call will only be resumed whenever the request has finished processing and a result is available.
+
+#### Function 3: Io in system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | port | the targeted IO port |
+| 1 | size | the targeted IO port width |
+
+The __ Io in system call__ lets services access the normally hidden function _in_ which uses the IO-port of the processor to communicate with external equipment. The size determines the operator width of this operation and must be either 1, 2 or 4 depending on the intended result. Other values will be treated as invalid and will not call any _in_-instruction.

@@ -141,3 +141,11 @@ The __Fire event system call__ calls all handlers that have previously been inst
 | 2 | handler | a pointer to the handling function for the event |
 
 The __Subscribe event system call__ adds a new handler to the list of subscriptions of a certain event which will be fired by a certain service.
+
+#### Function 12: Get service id system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | service name | a string ID for the service |
+
+The __Get service id system call__ returns the ID of a requested service given its name.

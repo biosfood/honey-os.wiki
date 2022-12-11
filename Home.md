@@ -123,3 +123,11 @@ The __Create event system call__ registers a new event for the calling service, 
 | 1 | event name | a string Id containing the service name to be retrieved |
 
 The __Retrieve event ID system call__ searches the events the targeted service has already registered using a [Create event system call](#Function 8: Create event system call) and returns the resulting event's ID.
+
+#### Function 10: Fire event system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | event id | the id of the event returned by a [Create event system call](#Function 8: Create event system call) |
+
+The __Fire event system call__ calls all handlers that have previously been installed using a __subscribe event system call__ associated with the calling service.

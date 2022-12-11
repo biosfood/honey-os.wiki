@@ -21,3 +21,17 @@ all system calls used for communication with the kernel are initialized using th
 | EDX | parameter 2 | the third parameter the system call handler will receive | 
 | ESI | parameter 3 | the fourth parameter the system call handler will receive |
 | EDI | return stack | the value ESP should take before returning from the system call. Keep in mind the return address should be on top of this return stack value. |
+
+### System call functions
+
+There are several different system call functions which are differentiated using the EAX (syscall function) register when calling _sysenter_.
+
+#### Function 0: exit task
+
+System call function 0 is used internally in the kernel to signal a task exiting successfully.
+
+#### Function 1: Install provider function
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | Function name | The string Id of the intended name of the new function |

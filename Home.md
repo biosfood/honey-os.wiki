@@ -113,7 +113,7 @@ The __Subscribe to interrrupt system call__ adds a subscription to an interrupt 
 | --- | --- | --- |
 | 0 | event name | a string ID describing the event |
 
-The __Create event system call__ registers a new event for the calling service, described by its event name. Using a __Fire event system call__, all functions subscribed to this event using the __Subscribe event system call__ will be called.
+The __Create event system call__ registers a new event for the calling service, described by its event name. Using a [Fire event system call](#Fire event system call), all functions subscribed to this event using the [Subscribe event system call](#Function 11: Subscribe event system call) will be called.
 
 #### Function 9: Retrieve event ID system call
 
@@ -130,4 +130,14 @@ The __Retrieve event ID system call__ searches the events the targeted service h
 | --- | --- | --- |
 | 0 | event id | the id of the event returned by a [Create event system call](#Function 8: Create event system call) |
 
-The __Fire event system call__ calls all handlers that have previously been installed using a __subscribe event system call__ associated with the calling service.
+The __Fire event system call__ calls all handlers that have previously been installed using a [Subscribe event system call](#Function 11: Subscribe event system call) associated with the calling service.
+
+#### Function 11: Subscribe event system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | service ID | the id of the service providing the event, if 0: reference kernel events |
+| 1 | event id | the id of the targeted event |
+| 2 | handler | a pointer to the handling function for the event |
+
+The __Subscribe event system call__ adds a new handler to the list of subscriptions of a certain event which will be fired by a certain service.

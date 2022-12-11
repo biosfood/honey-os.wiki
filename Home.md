@@ -106,3 +106,11 @@ __This function is soon to be deprecated to be replaced by events fired by the k
 | 1 | handler function | a pointer to the handler function (virtual address of calling service) |
 
 The __Subscribe to interrrupt system call__ adds a subscription to an interrupt described by the _interrupt number_ parameter. Whenever the specified interrupt is triggered, all subscriptions shall be added to the processing queue by the kernel.
+
+#### Function 8: Create event system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | event name | a string ID describing the event |
+
+The __Create event system call__ registers a new event for the calling service, described by its event name. Using a __Fire event system call__, all functions subscribed to this event using the __Subscribe event system call__ will be called.

@@ -164,4 +164,13 @@ The __Insert string system call__ copies a string pointed to by the caller into 
 | --- | --- | --- |
 | 0 | string ID | a string ID of the string whose length is desired |
 
-The __Function 14: Read string length system call__ retrieves a string given its ID from the kernel string map and returns its length.
+The __Read string length system call__ retrieves a string given its ID from the kernel string map and returns its length.
+
+#### Function 15: Read string system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | string ID | a string ID of the string whose length is desired |
+| 1 | data | a pointer to the desired location where the string data should be transferred |
+
+The __Read string system call__ retrieves a string by its string ID from the string map and copies it into the _data_-field for the calling service.

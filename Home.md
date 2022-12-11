@@ -70,3 +70,11 @@ The __IO in system call__ lets services access the normally hidden function _in_
 | 1 | size | the targeted IO port width |
 
 The __IO out system call__ lets services access the normally hidden function _out_ which uses the IO-port of the processor to communicate with external equipment. The size determines the operator width of this operation and must be either 1, 2 or 4 depending on the intended result and represents the number of bytes written. Other values will be treated as invalid and will not call any _out_-instruction.
+
+#### Function 5: Load program from initrd system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | program name  | a string ID describing the program name to be loaded |
+
+The __Load program from initrd system call__ fetches a ELF file from the initial ramdisk, prepares its content as a new service and calls its main / initialize function. Whenever this system call is called, the _loadInitrd_ kernel event will also be fired.

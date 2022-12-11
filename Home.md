@@ -53,11 +53,20 @@ The __Install provider__ system call lets a service install a new public functio
 
 The __Request system call__ will call a public function of a certain target service with 2 custom parameters. The call will only be resumed whenever the request has finished processing and a result is available.
 
-#### Function 3: Io in system call
+#### Function 3: IO in system call
 
 | parameter | name | description |
 | --- | --- | --- |
 | 0 | port | the targeted IO port |
 | 1 | size | the targeted IO port width |
 
-The __Io in system call__ lets services access the normally hidden function _in_ which uses the IO-port of the processor to communicate with external equipment. The size determines the operator width of this operation and must be either 1, 2 or 4 depending on the intended result. Other values will be treated as invalid and will not call any _in_-instruction.
+The __IO in system call__ lets services access the normally hidden function _in_ which uses the IO-port of the processor to communicate with external equipment. The size determines the operator width of this operation and must be either 1, 2 or 4 depending on the intended result and represents the number of bytes read. Other values will be treated as invalid and will not call any _in_-instruction. The result of this operation will be the return value of the system call.
+
+#### Function 4: IO out system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | port | the targeted IO port |
+| 1 | size | the targeted IO port width |
+
+The __IO out system call__ lets services access the normally hidden function _out_ which uses the IO-port of the processor to communicate with external equipment. The size determines the operator width of this operation and must be either 1, 2 or 4 depending on the intended result and represents the number of bytes written. Other values will be treated as invalid and will not call any _out_-instruction.

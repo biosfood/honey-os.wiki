@@ -8,4 +8,4 @@ Honey-os is designed to be as easy to understand as possible and give applicatio
 
 To implement a micro-kernel-like approach, I decided to have (nearly) all subsystems and drivers be individual programs. To let these programs interact with each other, there is a 'request system'. This request system allows certain services to call methods located in other services.
 
-There is a variety of [system calls](SystemCalls) which will be used by services to communicate with the kernel and other services.
+There is a variety of [system calls](../SystemCalls) which will be used by services to communicate with the kernel and other services.

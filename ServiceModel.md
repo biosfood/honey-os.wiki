@@ -23,3 +23,5 @@ Every service can provide a number of functions, stored in the functions list. E
 A function receives its name when being created along with its starting address. When a function should be run, the kernel will set _EIP_ to _address_ and set up the stack in a way that returning from the function will jump back to some piece of code to cleanly finish processing.
 
 Whenever a service is created, a default function with name "main" is created and set up with its address pointing to the _start address_ field in the ELF file header. A task to run this function will also be scheduled together with the creation of the task and should serve to initialize the service. The main function should for example register all functions and events provided by the kernel and initialize any static variables.
+
+Other services can call a service's functions using the [[request system call|SystemCalls#function-7%3a-subscribe-to-interrrupt-system-call]] with the result of the function (stored in _EAX_ by convention) being returned to the calling service.

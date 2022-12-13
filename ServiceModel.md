@@ -6,7 +6,7 @@ Honey OS is based on a microkernel architecture. Any functionality will be given
 | --- | --- | --- |
 | paging info | Paging Info | the paging information for the service. |
 | name | String | the service's name (mapped in kernel space) |
-| functions | List<Function> | a collection of functions being provided by the service |
-| events | List<Event> | a collection of event being fired by the service |
+| functions | List&lt;Function&gt; | a collection of functions being provided by the service |
+| events | List&lt;Event&gt; | a collection of event being fired by the service |
 
 The _paging information_ contains information about weather any single page is mapped to some portion of memory and also includes the page table for this specific service.

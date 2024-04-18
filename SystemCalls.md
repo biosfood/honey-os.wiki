@@ -184,3 +184,19 @@ The __Discard string system call__ purges the desired string from the kernel str
 | 2 | physical address | the preferred physical address of the allocated memory, a free slot will be chosen if this field is 0 | 
 
 The __Request memory system call__ reserves _page count_ physical pages for a service and maps it to a _target address_. The new virtual address of the allocated memory will be returned.
+
+
+
+
+
+
+### Function ??: Resize memory system call
+
+| parameter | name | description |
+| --- | --- | --- |
+| 0 | address | the user space address of the memory region to be resized |
+| 1 | size | The requested minimum size in bytes |
+
+The __Resize memory system call__ will ensure the memory at _address_ is resized to an appropriate size. Its return value is the memory address where the new memory lives. 
+
+Services are encouraged to use this system call instead of consecutive free memory and request memory system calls.
